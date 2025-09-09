@@ -1,6 +1,6 @@
 import pandas as pd
 import gspread as gs
-from datetime import date
+from datetime import datetime
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 import time
@@ -36,7 +36,7 @@ def get_price(skin):
     return price
 
 
-today = date.today()
+today = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 sheet.insert_cols([[str(today)]], col=2)
 
 index = 0
